@@ -38,6 +38,8 @@ export default function Profile({ author, social, features, researchInterests }:
     const messages = useMessages();
 
     const [hasLiked, setHasLiked] = useState(false);
+    const [likeCount, setLikeCount] = useState<number | null>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [showThanks, setShowThanks] = useState(false);
     const [showAddress, setShowAddress] = useState(false);
     const [isAddressPinned, setIsAddressPinned] = useState(false);
@@ -45,27 +47,90 @@ export default function Profile({ author, social, features, researchInterests }:
     const [isEmailPinned, setIsEmailPinned] = useState(false);
     const [lastClickedTooltip, setLastClickedTooltip] = useState<'email' | 'address' | null>(null);
 
-    // Check local storage for user's like status
+    // Check local storage for user's like status and load count
     useEffect(() => {
         if (!features.enable_likes) return;
 
-        const userHasLiked = localStorage.getItem('jiale-website-user-liked');
-        if (userHasLiked === 'true') {
+        const likedFlag = localStorage.getItem('prism-site-liked') ?? localStorage.getItem('jiale-website-user-liked');
+        const liked = likedFlag === 'true';
+        if (liked) {
             setHasLiked(true);
         }
-    }, [features.enable_likes]);
 
-    const handleLike = () => {
+        const readLocalCount = () => {
+            const stored = Number(localStorage.getItem('prism-site-like-count'));
+            return Number.isFinite(stored) && stored >= 0 ? stored : (liked ? 1 : 0);
+        };
+
+        const endpoint = features.likes_endpoint?.trim();
+        if (!endpoint) {
+            setLikeCount(readLocalCount());
+            return;
+        }
+
+        let cancelled = false;
+        fetch(endpoint)
+            .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+            .then((data: { count?: unknown; value?: unknown }) => {
+                if (cancelled) return;
+                const raw = typeof data?.count === 'number' ? data.count : data?.value;
+                if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) {
+                    setLikeCount(raw);
+                } else {
+                    setLikeCount(readLocalCount());
+                }
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setLikeCount(readLocalCount());
+                }
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [features.enable_likes, features.likes_endpoint]);
+
+    const handleLike = async () => {
+        if (isSubmitting) return;
         const newLikedState = !hasLiked;
+        const nextCount = Math.max(0, (likeCount ?? 0) + (newLikedState ? 1 : -1));
         setHasLiked(newLikedState);
+        setLikeCount(nextCount);
 
         if (newLikedState) {
-            localStorage.setItem('jiale-website-user-liked', 'true');
+            localStorage.setItem('prism-site-liked', 'true');
             setShowThanks(true);
             setTimeout(() => setShowThanks(false), 2000);
         } else {
+            localStorage.removeItem('prism-site-liked');
             localStorage.removeItem('jiale-website-user-liked');
             setShowThanks(false);
+        }
+        localStorage.setItem('prism-site-like-count', String(nextCount));
+
+        const endpoint = features.likes_endpoint?.trim();
+        if (!endpoint) return;
+
+        setIsSubmitting(true);
+        try {
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ delta: newLikedState ? 1 : -1 }),
+            });
+            if (res.ok) {
+                const data: { count?: unknown; value?: unknown } = await res.json();
+                const raw = typeof data?.count === 'number' ? data.count : data?.value;
+                if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) {
+                    setLikeCount(raw);
+                    localStorage.setItem('prism-site-like-count', String(raw));
+                }
+            }
+        } catch {
+            // Keep optimistic local count on network error
+        } finally {
+            setIsSubmitting(false);
         }
     };
 
@@ -109,7 +174,7 @@ export default function Profile({ author, social, features, researchInterests }:
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="sticky top-8"
+            className="academic-profile sticky top-24"
         >
             {/* Profile Image */}
             <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105">
@@ -337,6 +402,7 @@ export default function Profile({ author, social, features, researchInterests }:
                     <div className="relative">
                         <motion.button
                             onClick={handleLike}
+                            aria-pressed={hasLiked}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${hasLiked
@@ -350,6 +416,15 @@ export default function Profile({ author, social, features, researchInterests }:
                                 <HeartIcon className="h-4 w-4" />
                             )}
                             <span>{hasLiked ? messages.profile.liked : messages.profile.like}</span>
+                            <span
+                                data-like-count
+                                className={`tabular-nums text-xs px-1.5 py-0.5 rounded-full ${hasLiked
+                                    ? 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300'
+                                    : 'bg-neutral-200/80 dark:bg-neutral-700/80 text-neutral-600 dark:text-neutral-300'
+                                    }`}
+                            >
+                                {likeCount ?? 0}
+                            </span>
                         </motion.button>
 
                         {/* Thanks bubble */}

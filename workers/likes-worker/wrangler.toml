@@ -1,0 +1,16 @@
+name = "prism-likes"
+main = "src/index.js"
+compatibility_date = "2026-12-14"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[vars]
+ALLOWED_ORIGINS = "https://yiwan233.github.io"
+
+[[kv_namespaces]]
+binding = "LIKES_KV"
+id = "1fa46c1f3ce74c0aa80e4078a7f3e510"

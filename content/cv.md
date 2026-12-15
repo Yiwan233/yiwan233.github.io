@@ -30,7 +30,7 @@
 ## Internship Experience
 
 **Great Bay University (ThERA Lab)**, Research Intern | *Feb 2026 - Mar 2026*
-*Supervisor: [Prof. Li Liu](https://scholar.google.com/citations?user=vqfBC6MAAAAJ&hl=en)*
+*Supervisor: [Prof. Li Liu](https://www.gbu.edu.cn/sz_details_g7yU_93/799.html)*
 - Introduced velocity adjoint transformations and hardware timestamp synchronization to align heterogeneous sensor data streams (500Hz/60Hz), achieving cross-modal physical alignment of force, kinematics, and image features.
 - Constructed a first-order affine model based on continuum mechanics assumptions to extract 4D core physical features. Mitigated speckle noise via Savitzky-Golay filtering and confidence masking, enabling interactive risk quantification through online statistical hypothesis testing.
 - Exploratory work (not part of the published paper): a "Control-Evaluation" dual-track Jacobian decoupling design with Lyapunov stability analysis, and an improved Smith Predictor for 33ms system latency.

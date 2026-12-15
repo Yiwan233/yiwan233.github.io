@@ -26,7 +26,7 @@ export default function News({ items, title }: NewsProps) {
             <h2 className="text-2xl font-serif font-bold text-primary mb-4">{resolvedTitle}</h2>
             <div className="space-y-3">
                 {items.map((item, index) => (
-                    <div key={index} className="flex items-start space-x-3">
+                    <div id={`news-${index}`} key={index} className="scroll-mt-24 flex items-start space-x-3">
                         <span className="text-xs text-neutral-500 mt-1 w-16 flex-shrink-0">{item.date}</span>
                         <p className="text-sm text-neutral-700">{item.content}</p>
                     </div>

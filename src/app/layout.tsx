@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import './noto-sans-sc.css';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
+import GoatCounterTracker from '@/components/analytics/GoatCounterTracker';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import { LocaleProvider } from '@/components/ui/LocaleProvider';
+import { getPageConfig } from '@/lib/content';
 import { getConfig } from '@/lib/config';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 import type { SiteConfig } from '@/lib/config';
@@ -107,7 +110,14 @@ function buildLocalizedConfigMaps(
 
   for (const locale of locales) {
     const localizedConfig = getConfig(locale);
-    navigationByLocale[locale] = localizedConfig.navigation;
+    const about = getPageConfig<{sections:{id:string;title:string}[]}>('about',locale);
+    const subNav = (about?.sections || []).filter(s => ['news','story'].includes(s.id)).map(s => ({
+      title:s.title, type:'page' as const, target:s.id === 'story' ? 'more' : s.id, href:'/#'+(s.id === 'story' ? 'more':s.id)
+    }));
+    const order = ['about','news','publications','more','awards','blog','gallery','contact'];
+    navigationByLocale[locale] = [...localizedConfig.navigation,...subNav].sort(
+      (a,b) => order.indexOf(a.target) - order.indexOf(b.target)
+    );
     siteTitleByLocale[locale] = localizedConfig.site.title;
     lastUpdatedByLocale[locale] = localizedConfig.site.last_updated;
   }
@@ -135,7 +145,7 @@ export default function RootLayout({
   } = buildLocalizedConfigMaps(targetLocales);
 
   return (
-    <html lang={runtimeI18n.defaultLocale} className="scroll-smooth" suppressHydrationWarning>
+    <html lang={runtimeI18n.defaultLocale} className="scroll-auto" suppressHydrationWarning>
       <head>
         <link rel="icon" href={config.site.favicon} />
         <link rel="dns-prefetch" href="https://jialeliu.com" />
@@ -180,6 +190,7 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
+        <GoatCounterTracker />
         <ThemeProvider>
           <LocaleProvider config={runtimeI18n}>
             <Navigation
@@ -190,7 +201,7 @@ export default function RootLayout({
               itemsByLocale={navigationByLocale}
               siteTitleByLocale={siteTitleByLocale}
             />
-            <main className="min-h-screen pt-16 lg:pt-20">
+            <main id="top" className="min-h-screen pt-16 lg:pt-20">
               {children}
             </main>
             <Footer

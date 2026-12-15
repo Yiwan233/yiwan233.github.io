@@ -16,11 +16,12 @@ const XiaohongshuIcon = ({ className }: { className?: string }) => (
 );
 
 interface ContactPageProps {
+    embedded?: boolean;
     config: ContactPageConfig;
     social?: SiteConfig['social'];
 }
 
-export default function ContactPage({ config, social }: ContactPageProps) {
+export default function ContactPage({ embedded = false, config, social }: ContactPageProps) {
     const messages = useMessages();
 
     const elsewhereLinks = [
@@ -32,12 +33,12 @@ export default function ContactPage({ config, social }: ContactPageProps) {
             icon: XiaohongshuIcon,
         }] : []),
     ];
+
     const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!config.form_endpoint) {
-            // If no endpoint, just show a message
             setStatus('success');
             return;
         }
@@ -72,17 +73,18 @@ export default function ContactPage({ config, social }: ContactPageProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
         >
-            <div className="mb-8">
-                <h1 className="text-4xl font-serif font-bold text-primary mb-4">{config.title}</h1>
+            <div className={embedded ? "mb-4" : "mb-8"}>
+                {embedded ? <h2 className="text-2xl font-serif font-bold text-primary mb-4">{config.title}</h2> :
+                  <h1 className="text-4xl font-serif font-bold text-primary mb-4">{config.title}</h1>}
                 {config.description && (
-                    <p className="text-lg text-neutral-600 dark:text-neutral-500 max-w-2xl leading-relaxed">
+                    <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl leading-relaxed`}>
                         {config.description}
                     </p>
                 )}
             </div>
 
             {elsewhereLinks.length > 0 && (
-                <div className="mb-8 max-w-2xl">
+                <div id="elsewhere" className="scroll-mt-24 mb-8 max-w-2xl">
                     <h2 className="text-sm font-medium text-primary mb-3">{messages.contact.elsewhere}</h2>
                     <div className="flex flex-wrap gap-x-6 gap-y-2">
                         {elsewhereLinks.map((link) => {
@@ -105,7 +107,7 @@ export default function ContactPage({ config, social }: ContactPageProps) {
             )}
 
             {config.form_endpoint ? (
-                <form onSubmit={handleSubmit} className="space-y-6 max-w-2xl">
+                <form id="contact-form" onSubmit={handleSubmit} className="scroll-mt-24 space-y-6 max-w-2xl">
                     <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
                     <input type="hidden" name="_template" value="table" />
                     <div>

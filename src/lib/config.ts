@@ -33,6 +33,7 @@ export interface SiteConfig {
   features: {
     enable_likes: boolean;
     enable_one_page_mode?: boolean;
+    likes_endpoint?: string;
   };
   navigation: Array<{
     title: string;
@@ -108,6 +109,7 @@ function getDefaultConfig(): SiteConfig {
 export function getConfig(locale?: string): SiteConfig {
   try {
     const baseConfig = getDefaultConfig();
+    baseConfig.features.enable_one_page_mode = true;
 
     if (!locale) {
       return baseConfig;

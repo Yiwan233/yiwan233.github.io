@@ -4,15 +4,15 @@ description = "Milestones along the way."
 
 [[items]]
 title = "Second Prize (International Track)"
-subtitle = "CUMCM — China Undergraduate Mathematical Contest in Modeling (Problem C)"
+subtitle = "CUMCM — China Undergraduate Mathematical Contest in Modeling"
 date = "2025"
-content = "Won second prize in the international track of CUMCM for C problem (NIPT testing dynamic optimal strategy and interpretable diagnostic model)."
+content = "Won second prize in the international track of CUMCM (NIPT testing dynamic optimal strategy and interpretable diagnostic model)."
 
 [[items]]
 title = "Meritorious Winner (Top 7%)"
-subtitle = "MCM/ICM — Mathematical Contest in Modeling (Problem C)"
+subtitle = "MCM/ICM — Mathematical Contest in Modeling"
 date = "2025"
-content = "Achieved top 7% globally in the C problem (Olympic medal prediction model) of the international mathematical modeling competition organized by COMAP."
+content = "Achieved top 7% globally in the international mathematical modeling competition organized by COMAP (Olympic medal prediction model)."
 
 [[items]]
 title = "Regional Third Prize"
@@ -22,9 +22,9 @@ content = "Developed an AI-based university smart course scheduling system using
 
 [[items]]
 title = "National Second Prize"
-subtitle = "CUMCM — China Undergraduate Mathematical Contest in Modeling (Problem B)"
+subtitle = "CUMCM — China Undergraduate Mathematical Contest in Modeling"
 date = "2024"
-content = "Won national second prize in the B problem (production process decision optimization) of the national mathematical modeling competition."
+content = "Won national second prize in the national mathematical modeling competition (production process decision optimization)."
 
 [[items]]
 title = "National Top 4 & NE China Champion"
@@ -34,15 +34,15 @@ content = "Led the Environment Module to architect a 'Lithium Innovation & Preci
 
 [[items]]
 title = "National Second Prize"
-subtitle = "Huashu Cup National College Students Mathematical Modeling Contest (Problem C)"
+subtitle = "Huashu Cup National College Students Mathematical Modeling Contest"
 date = "2024"
 content = "Won national second prize for modeling foreign tourists' travel attractiveness across 340+ Chinese cities using Entropy-TOPSIS evaluation."
 
 [[items]]
 title = "Second Prize"
-subtitle = "MathorCup College Students Mathematical Modeling Challenge (Problem B)"
+subtitle = "MathorCup College Students Mathematical Modeling Challenge"
 date = "2024"
-content = "Won second prize in the B problem of the national mathematical modeling challenge."
+content = "Won second prize in the national mathematical modeling challenge."
 
 [[items]]
 title = "Bronze Award"

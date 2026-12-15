@@ -1,9 +1,10 @@
+import { getBlogPosts } from '@/lib/content';
 import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } from '@/lib/content';
 import { parseBibTeX } from '@/lib/bibtexParser';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
 import { Publication } from '@/types/publication';
-import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
+import { CardPageConfig, BlogPageConfig, ContactPageConfig, GalleryPageConfig, PublicationPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
 interface SectionConfig {
@@ -34,11 +35,7 @@ interface NewsItem {
   content: string;
 }
 
-type PageData =
-  | { type: 'about'; id: string; sections: SectionConfig[] }
-  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
-  | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig };
+type PageData = HomePageLocaleData['pagesToShow'][number];
 
 function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
   return sections.map((section: SectionConfig) => {
@@ -89,54 +86,29 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
   let pagesToShow: PageData[] = [];
 
   if (enableOnePageMode) {
-    pagesToShow = localeConfig.navigation
-      .filter((item) => item.type === 'page')
-      .map((item) => {
-        const rawConfig = getPageConfig(item.target, locale);
-        if (!rawConfig) return null;
+    const sections = aboutConfig?.sections || [];
+    const intro = sections.filter(section => section.id === 'about');
+    const more = sections.filter(section => !['about', 'news', 'featured_publications'].includes(section.id));
+    const featured = sections.find(section => section.id === 'featured_publications');
+    pagesToShow.push({ type:'about', id:'about', sections:processSections(intro,locale) });
 
-        const pageConfig = rawConfig as BasePageConfig;
-
-        if (pageConfig.type === 'about' || 'sections' in (rawConfig as object)) {
-          return {
-            type: 'about',
-            id: item.target,
-            sections: processSections((rawConfig as { sections: SectionConfig[] }).sections || [], locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'publication') {
-          const pubConfig = pageConfig as PublicationPageConfig;
-          const bibtex = getBibtexContent(pubConfig.source, locale);
-          return {
-            type: 'publication',
-            id: item.target,
-            config: pubConfig,
-            publications: parseBibTeX(bibtex, locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'text') {
-          const textConfig = pageConfig as TextPageConfig;
-          return {
-            type: 'text',
-            id: item.target,
-            config: textConfig,
-            content: getMarkdownContent(textConfig.source, locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'card') {
-          return {
-            type: 'card',
-            id: item.target,
-            config: pageConfig as CardPageConfig,
-          } as PageData;
-        }
-
-        return null;
-      })
-      .filter((item): item is PageData => item !== null);
+    pagesToShow.push({type:'about',id:'news',sections:processSections(sections.filter(section => section.id === 'news'),locale)});
+    const pub = getPageConfig<PublicationPageConfig>('publications',locale);
+    if (pub) {
+      const publications = parseBibTeX(getBibtexContent(pub.source,locale),locale);
+      pagesToShow.push({ type:'publication', id:'publications', config:pub, publications,
+        heading: publications.every(p => p.selected) ? featured?.title : pub.title });
+    }
+    pagesToShow.push({type:'about', id:'more', sections:processSections(more,locale)});
+    const awards = getPageConfig<CardPageConfig>('awards', locale);
+    if (awards) pagesToShow.push({ type: 'card', id: 'awards', config: awards });
+    const blog = getPageConfig<BlogPageConfig>('blog',locale);
+    if (blog) pagesToShow.push({type:'blog', id:'blog', config:blog,
+      posts:getBlogPosts(blog.source,locale).map(post => ({...post,content:''}))});
+    const gallery = getPageConfig<GalleryPageConfig>('gallery',locale);
+    if (gallery) pagesToShow.push({type:'gallery',id:'gallery',config:{...gallery,items:gallery.items.slice(0,3)}});
+    const contact = getPageConfig<ContactPageConfig>('contact',locale);
+    if (contact) pagesToShow.push({type:'contact',id:'contact',config:contact});
   } else if (aboutConfig) {
     pagesToShow = [{
       type: 'about',

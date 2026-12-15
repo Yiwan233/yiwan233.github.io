@@ -2,7 +2,7 @@
 title = "Yi Fan"
 description = "Undergraduate in Mathematics and Applied Mathematics at Xiamen University Malaysia."
 favicon = "/favicon.png"
-last_updated = "October 13, 2026"
+last_updated = "December 14, 2026"
 
 [author]
 name = "Yi Fan"
@@ -28,7 +28,8 @@ xiaohongshu_url = "https://www.xiaohongshu.com/user/profile/63c0c001000000002601
 
 [features]
 enable_likes = true
-enable_one_page_mode = false
+enable_one_page_mode = true
+likes_endpoint = "https://prism-likes.yiwan233.workers.dev"
 
 [i18n]
 enabled = true
@@ -48,12 +49,6 @@ title = "About"
 type = "page"
 target = "about"
 href = "/"
-
-[[navigation]]
-title = "Projects"
-type = "page"
-target = "projects"
-href = "/projects"
 
 [[navigation]]
 title = "Blog"

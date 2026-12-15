@@ -1,8 +1,9 @@
 'use client';
+import Link from 'next/link';
 
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
+import PaperFigure from './PaperFigure';
 import {
     MagnifyingGlassIcon,
     FunnelIcon,
@@ -22,9 +23,10 @@ interface PublicationsListProps {
     config: PublicationPageConfig;
     publications: Publication[];
     embedded?: boolean;
+    heading?: string;
 }
 
-export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
+export default function PublicationsList({ config, publications, heading, embedded = false }: PublicationsListProps) {
     const messages = useMessages();
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
@@ -66,8 +68,13 @@ export default function PublicationsList({ config, publications, embedded = fals
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
         >
-            <div className="mb-8">
-                <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
+            <div className={embedded ? "mb-4" : "mb-8"}>
+                {embedded ? (
+                  <div className="flex items-center justify-between mb-4">
+                    <h2 className="text-2xl font-serif font-bold text-primary">{heading || config.title}</h2>
+                    <Link href="/publications" className="text-accent text-sm font-medium hover:text-accent-dark">{messages.home.viewAll} →</Link>
+                  </div>
+                ) : <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>}
                 {config.description && (
                     <p className={`${embedded ? "text-base" : "text-lg"} text-neutral-600 dark:text-neutral-500 max-w-2xl`}>
                         {config.description}
@@ -80,7 +87,7 @@ export default function PublicationsList({ config, publications, embedded = fals
             )}
 
             {/* Search and Filter Controls */}
-            <div className="mb-8 space-y-4">
+            {!embedded && <div className="mb-8 space-y-4">
                 {/* ... (keep existing controls) ... */}
                 <div className="flex flex-col sm:flex-row gap-4">
                     <div className="relative flex-grow">
@@ -187,7 +194,7 @@ export default function PublicationsList({ config, publications, embedded = fals
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </div>
+            </div>}
 
             {/* Publications Grid */}
             <div className="space-y-6">
@@ -203,23 +210,10 @@ export default function PublicationsList({ config, publications, embedded = fals
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.4, delay: 0.1 * index }}
                             id={`pub-${pub.id}`}
-                            className="bg-white dark:bg-neutral-900 p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
+                            className="scroll-mt-24 bg-white dark:bg-neutral-900 p-4 md:p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
                         >
                             <div className="flex flex-col md:flex-row gap-6">
-                                {pub.preview && (
-                                    <div className="w-full md:w-48 flex-shrink-0">
-                                        <div className="aspect-video md:aspect-[4/3] relative rounded-lg overflow-hidden bg-neutral-100 dark:bg-neutral-800">
-                                            <Image
-                                                src={`/papers/${pub.preview}`}
-                                                alt={pub.title}
-                                                fill
-                                                className="object-cover"
-                                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                            />
-                                        </div>
-                                    </div>
-                                )}
-                                <div className="flex-grow">
+                                <div className="min-w-0 w-full flex-grow">
                                     <h3 className={`${embedded ? "text-lg" : "text-xl"} font-semibold text-primary mb-2 leading-tight`}>
                                         <FormattedBibTeXText nodes={pub.titleNodes} fallback={pub.title} />
                                     </h3>
@@ -237,7 +231,9 @@ export default function PublicationsList({ config, publications, embedded = fals
                                         ))}
                                     </p>
                                     <p className="text-sm font-medium text-neutral-800 dark:text-neutral-600 mb-3">
-                                        {pub.journal || pub.conference} {pub.year}
+                                        {pub.journal || pub.conference}{pub.status === 'accepted' ? ', ' : ' '}{pub.year}
+                                        {pub.status === 'accepted' && <span className="whitespace-nowrap"> · Accepted</span>}
+                                        {pub.pages && <span className="whitespace-nowrap"> · {pub.pages.replace('--', '–')}</span>}
                                     </p>
 
                                     {pub.description && (
@@ -245,6 +241,8 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             {pub.description}
                                         </p>
                                     )}
+
+                                    {pub.preview && <PaperFigure file={pub.preview} title={pub.title} />}
 
                                     <div className="flex flex-wrap gap-2 mt-auto">
                                         {pub.doi && (
@@ -255,6 +253,11 @@ export default function PublicationsList({ config, publications, embedded = fals
                                                 className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors"
                                             >
                                                 DOI
+                                            </a>
+                                        )}
+                                        {pub.url && (
+                                            <a href={pub.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-accent hover:text-white transition-colors">
+                                                {pub.url.startsWith('https://ieeexplore.ieee.org/') ? 'IEEE Xplore' : new URL(pub.url).hostname}
                                             </a>
                                         )}
                                         {pub.code && (

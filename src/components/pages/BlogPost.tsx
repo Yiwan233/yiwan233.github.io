@@ -69,7 +69,7 @@ export default function BlogPost({ post }: BlogPostProps) {
         >
             <div className="mb-8">
                 <Link
-                    href="/blog"
+                    href="/#blog"
                     className="text-accent hover:text-accent-dark transition-colors duration-200 text-sm font-medium"
                 >
                     &larr; {messages.blog.backToList}

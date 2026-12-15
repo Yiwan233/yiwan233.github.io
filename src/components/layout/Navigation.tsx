@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import { useReadingStore } from '@/lib/stores/readingStore';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Disclosure } from '@headlessui/react';
@@ -34,7 +35,8 @@ export default function Navigation({
   const pathname = usePathname();
   const locale = useLocaleStore((state) => state.locale);
   const [scrolled, setScrolled] = useState(false);
-  const [activeHash, setActiveHash] = useState('');
+  const section = useReadingStore(s => s.section);
+  const activeHash = pathname !== '/' ? '#' + pathname.split('/')[1] : section === 'about' ? '' : '#' + section;
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const messages = useMessages();
   const navContainerRef = useRef<HTMLDivElement>(null);
@@ -60,58 +62,10 @@ export default function Navigation({
       setScrolled(isScrolled);
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const visibleSections = useRef(new Set<string>());
-
-  useEffect(() => {
-    if (enableOnePageMode) {
-      setActiveHash(window.location.hash);
-      const handleHashChange = () => setActiveHash(window.location.hash);
-      window.addEventListener('hashchange', handleHashChange);
-
-      visibleSections.current.clear();
-
-      const observerCallback = (entries: IntersectionObserverEntry[]) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            visibleSections.current.add(entry.target.id);
-          } else {
-            visibleSections.current.delete(entry.target.id);
-          }
-        });
-
-        const firstVisible = effectiveItems.find(
-          (item) => item.type === 'page' && visibleSections.current.has(item.target)
-        );
-        if (firstVisible) {
-          setActiveHash(firstVisible.target === 'about' ? '' : `#${firstVisible.target}`);
-        }
-      };
-
-      const observerOptions = {
-        root: null,
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0,
-      };
-
-      const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-      effectiveItems.forEach((item) => {
-        if (item.type === 'page') {
-          const element = document.getElementById(item.target);
-          if (element) observer.observe(element);
-        }
-      });
-
-      return () => {
-        window.removeEventListener('hashchange', handleHashChange);
-        observer.disconnect();
-      };
-    }
-  }, [enableOnePageMode, effectiveItems]);
 
   const isDesktopItemActive = (item: SiteConfig['navigation'][number]) =>
     enableOnePageMode
@@ -121,11 +75,11 @@ export default function Navigation({
         : pathname.startsWith(item.href));
 
   const getDesktopItemHref = (item: SiteConfig['navigation'][number]) =>
-    enableOnePageMode ? `/#${item.target}` : item.href;
+    enableOnePageMode ? (item.target === 'about' ? '/#top' : `/#${item.target}`) : item.href;
 
   const activeItem = effectiveItems.find((item) => isDesktopItemActive(item)) ?? null;
   const activeHref = activeItem ? getDesktopItemHref(activeItem) : null;
-  const indicatorHref = hoveredHref ?? activeHref;
+  const indicatorHref = activeHref;
 
   const measureIndicator = useCallback(() => {
     const container = navContainerRef.current;
@@ -150,7 +104,7 @@ export default function Navigation({
 
   useEffect(() => {
     measureIndicator();
-  }, [measureIndicator]);
+  }, [measureIndicator,resolvedLocale]);
 
   useEffect(() => {
     window.addEventListener('resize', measureIndicator);
@@ -177,18 +131,21 @@ export default function Navigation({
                 <motion.div
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="flex-shrink-0"
+                  className="flex-shrink-0 min-w-0 flex items-center gap-2"
                 >
                   <Link
-                    href="/"
+                    href="/#top"
                     className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
                   </Link>
+                  {activeHash && activeItem && (
+                    <a href={getDesktopItemHref(activeItem)} className="lg:hidden max-w-[28vw] truncate border-l border-neutral-300 pl-2 text-xs font-medium text-accent" data-mobile-section={activeItem.target}>{activeItem.title}</a>
+                  )}
                 </motion.div>
 
                 <div className="hidden lg:block">
-                  <div className="ml-10 flex items-center space-x-3">
+                  <div className="ml-2 flex items-center space-x-2 xl:space-x-3">
                     <div
                       ref={navContainerRef}
                       className="relative flex items-baseline space-x-1"
@@ -198,9 +155,7 @@ export default function Navigation({
                         <motion.div
                           className={cn(
                             'absolute rounded-lg pointer-events-none',
-                            hoveredHref && hoveredHref !== activeHref
-                              ? 'bg-accent/[0.07]'
-                              : 'bg-accent/10'
+                            'bg-accent/10'
                           )}
                           initial={false}
                           animate={{
@@ -226,12 +181,12 @@ export default function Navigation({
                             href={href}
                             data-nav-href={href}
                             prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
+                            aria-current={isActive ? "location" : undefined}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
-                              'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
+                              'relative px-2 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
                               isActive
-                                ? 'text-primary'
+                                ? 'text-accent font-semibold shadow-[inset_0_-2px_0_var(--accent)]'
                                 : hoveredHref === href
                                   ? 'text-primary'
                                   : 'text-neutral-600'
@@ -247,7 +202,7 @@ export default function Navigation({
                   </div>
                 </div>
 
-                <div className="lg:hidden flex items-center space-x-2">
+                <div className="mobile-controls lg:hidden flex items-center space-x-2">
                   <LanguageToggle i18n={i18n} />
                   <ThemeToggle />
                   <Disclosure.Button className="inline-flex items-center justify-center p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent transition-colors duration-200">
@@ -276,19 +231,13 @@ export default function Navigation({
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
+                  className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
                 >
                   <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                     {effectiveItems.map((item, index) => {
-                      const isActive = enableOnePageMode
-                        ? (item.href === '/' ? pathname === '/' && !activeHash : activeHash === `#${item.target}`)
-                        : (item.href === '/'
-                          ? pathname === '/'
-                          : pathname.startsWith(item.href));
+                      const isActive = isDesktopItemActive(item);
 
-                      const href = enableOnePageMode
-                        ? (item.href === '/' ? '/' : `/#${item.target}`)
-                        : item.href;
+                      const href = getDesktopItemHref(item);
 
                       return (
                         <motion.div
@@ -301,7 +250,7 @@ export default function Navigation({
                             as={Link}
                             href={href}
                             prefetch={true}
-                            onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
+                            aria-current={isActive ? "location" : undefined}
                             className={cn(
                               'block px-3 py-2 rounded-md text-base font-medium transition-all duration-200',
                               isActive

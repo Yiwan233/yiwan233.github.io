@@ -3,9 +3,9 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Stochastic Modeling & Uncertainty Quantification",
-  "Risk Assessment & Safety of Learning-Enabled Systems",
-  "Structure-Informed Machine Learning"
+  "Trustworthy AI",
+  "Machine Learning Theory",
+  "Reliability and Risk Assessment of Black-Box Models"
 ]
 
 [[sections]]
@@ -34,6 +34,12 @@ source = "story.md"
 title = "My Story"
 
 [[sections]]
+id = "mentors"
+type = "markdown"
+source = "mentors.md"
+title = "Mentors & Acknowledgements"
+
+[[sections]]
 id = "credo"
 type = "blocks"
 source = "credo.toml"
@@ -45,9 +51,3 @@ type = "blocks"
 layout = "quote"
 source = "aspiration.toml"
 title = "Aspiration"
-
-[[sections]]
-id = "mentors"
-type = "markdown"
-source = "mentors.md"
-title = "Mentors & Acknowledgements"

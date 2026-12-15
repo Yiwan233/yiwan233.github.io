@@ -3,9 +3,9 @@ title = "关于我"
 
 [profile]
 research_interests = [
-  "随机建模与不确定性量化",
-  "学习型系统的风险评估与安全",
-  "结构嵌入的机器学习：把已知结构写进模型"
+  "可信人工智能",
+  "机器学习理论",
+  "黑箱模型的可靠性与风险评估"
 ]
 
 [[sections]]
@@ -34,6 +34,12 @@ source = "story.md"
 title = "我的故事"
 
 [[sections]]
+id = "mentors"
+type = "markdown"
+source = "mentors.md"
+title = "导师与致谢"
+
+[[sections]]
 id = "credo"
 type = "blocks"
 source = "credo.toml"
@@ -45,9 +51,3 @@ type = "blocks"
 layout = "quote"
 source = "aspiration.toml"
 title = "理想"
-
-[[sections]]
-id = "mentors"
-type = "markdown"
-source = "mentors.md"
-title = "导师与致谢"

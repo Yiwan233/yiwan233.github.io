@@ -64,6 +64,10 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
     const preview = tags.preview?.replace(/[{}]/g, '');
     const title = parseBibTeXInline(tags.title || 'Untitled');
 
+    const note = tags.note?.trim() || '';
+    const accepted = /^Accepted(?:\.\s*|$)/i.test(note);
+    const contribution = accepted ? note.replace(/^Accepted\.?\s*/i, '') : note;
+
     // Create publication object
     const publication: Publication = {
       id: entry.citationKey || tags.id || `pub-${Date.now()}-${index}`,
@@ -73,7 +77,7 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       year,
       month: monthMapping[tags.month?.toLowerCase()] ? String(month) : tags.month,
       type,
-      status: 'published',
+      status: accepted ? 'accepted' : 'published',
       tags: keywords,
       keywords,
       researchArea: detectResearchArea(tags.title, keywords),
@@ -88,12 +92,12 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       url: tags.url,
       code: tags.code,
       abstract: cleanBibTeXString(tags.abstract),
-      description: cleanBibTeXString(tags.description || tags.note),
+      description: cleanBibTeXString((locale === 'zh' && tags.description_zh) || tags.description || contribution),
       selected,
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'description_zh', 'keywords', 'code']),
     };
 
     // Clean up undefined fields
