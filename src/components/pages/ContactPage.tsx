@@ -69,9 +69,7 @@ export default function ContactPage({ embedded = false, config, social }: Contac
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            data-entry="section" style={{ animationDelay: `0.4s` }}
         >
             <div className={embedded ? "mb-4" : "mb-8"}>
                 {embedded ? <h2 className="text-2xl font-serif font-bold text-primary mb-4">{config.title}</h2> :

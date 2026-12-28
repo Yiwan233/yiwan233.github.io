@@ -64,9 +64,7 @@ export default function PublicationsList({ config, publications, heading, embedd
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            data-entry="section" style={{ animationDelay: `0.4s` }}
         >
             <div className={embedded ? "mb-4" : "mb-8"}>
                 {embedded ? (
@@ -206,9 +204,7 @@ export default function PublicationsList({ config, publications, heading, embedd
                     filteredPublications.map((pub, index) => (
                         <motion.div
                             key={pub.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.4, delay: 0.1 * index }}
+                            data-entry="item" style={{ animationDelay: `${0.1 * index}s` }}
                             id={`pub-${pub.id}`}
                             className="scroll-mt-24 bg-white dark:bg-neutral-900 p-4 md:p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-md transition-all duration-200"
                         >

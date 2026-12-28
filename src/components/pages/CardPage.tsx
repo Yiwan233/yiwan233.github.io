@@ -33,9 +33,7 @@ const markdownComponents = {
 export default function CardPage({ config, sectionId, embedded = false }: { sectionId?: string; config: CardPageConfig; embedded?: boolean }) {
     return (
         <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            data-entry="section" style={{ animationDelay: `0.4s` }}
         >
             <div className={embedded ? "mb-4" : "mb-8"}>
                 <h1 className={`${embedded ? "text-2xl" : "text-4xl"} font-serif font-bold text-primary mb-4`}>{config.title}</h1>
@@ -92,9 +90,7 @@ export default function CardPage({ config, sectionId, embedded = false }: { sect
                 }) : config.items.map((item, index) => (
                     <motion.div
                         key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.4, delay: 0.1 * index }}
+                        data-entry="item" style={{ animationDelay: `${0.1 * index}s` }}
                         className={`bg-white dark:bg-neutral-900 ${embedded ? "p-4" : "p-6"} rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800 hover:shadow-lg transition-all duration-200 hover:scale-[1.01]`}
                     >
                         {item.image && (

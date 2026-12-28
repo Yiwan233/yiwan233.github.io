@@ -12,9 +12,7 @@ export function PhotoCard({ item, index }: { item: GalleryItem; index: number })
       key={item.slug}
       id={"photo-" + item.slug}
       className="scroll-mt-24"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: 0.05 * index }}
+      data-entry="item" style={{ animationDelay: `${0.05 * index}s` }}
     >
       <Link
         href={`/gallery/${item.slug}`}

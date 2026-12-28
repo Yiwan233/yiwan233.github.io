@@ -116,9 +116,7 @@ export default function Navigation({
       {({ open }) => (
         <>
           <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6 }}
+            data-entry="navigation"
             className={cn(
               'transition-all duration-300 ease-out',
               scrolled
