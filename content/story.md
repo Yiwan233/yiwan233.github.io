@@ -12,7 +12,7 @@ I also tried bringing modeling into business and product problems. At the Red Bi
 
 I compete regularly in mathematical modeling contests, with a Meritorious Winner award at MCM/ICM and a national second prize at the China Undergraduate Mathematical Contest in Modeling. After my first MCM I formed a three-person study group to teach each other modeling; with no existing club to join, we ran it for half a year with support from the department's student union. I later organized a mathematical modeling workshop and taught Introduction to Mathematical Modeling to 170+ participants.
 
-I've completed all the credits for my degree, including my thesis, and am now a research intern at HKUST(GZ). My program takes three years, but the degree is conferred under China's four-year system. I will formally graduate in June 2027 and plan to pursue graduate study.
+I've completed all the credits for my degree, including my thesis, and am now a research assistant at HKUST(GZ). My program takes three years, but the degree is conferred under China's four-year system. I will formally graduate in June 2027 and plan to pursue graduate study.
 
 From rough volatility to medical robotics, I've always worked with uncertainty. I now find myself asking how we can tell when to trust a model if we can't see how it works.
 

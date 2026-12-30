@@ -16,6 +16,10 @@
 
 ## Research Experience
 
+**The Hong Kong University of Science and Technology (Guangzhou)**, Research Assistant | *Dec 2026 – Present*
+*Supervisor: [Prof. Bizhao Pang](https://bizhao001.github.io/)*
+- Study sample-efficient risk estimation for learning-enabled systems, with a focus on stochastic simulation and adaptive sampling.
+
 **Paper: *Deep Hedging under Rough Volatility: A Fractional Kernel Embedding Approach***
 *AIMS Mathematics, accepted (May 2026)* | *Co-first & corresponding author, with Xujiang Tang and Runsen Guan*
 - Extended the final-year thesis below into a fractional kernel embedding approach for deep hedging under rough volatility.
@@ -34,7 +38,7 @@
 - Introduced velocity adjoint transformations and hardware timestamp synchronization to align heterogeneous sensor data streams (500Hz/60Hz), achieving cross-modal physical alignment of force, kinematics, and image features.
 - Constructed a first-order affine model based on continuum mechanics assumptions to extract 4D core physical features. Mitigated speckle noise via Savitzky-Golay filtering and confidence masking, enabling interactive risk quantification through online statistical hypothesis testing.
 - Exploratory work (not part of the published paper): a "Control-Evaluation" dual-track Jacobian decoupling design with Lyapunov stability analysis, and an improved Smith Predictor for 33ms system latency.
-- Third author of *Force Safety by Geometry: Equivalent Displacement Manifolds for Autonomous Ultrasound Scanning*, accepted at **IROS 2026**; responsible for experimental data processing, statistical analysis and visualization.
+- Third author of *Force Safety by Geometry: Equivalent Displacement Manifolds for Autonomous Ultrasound Scanning*, published in the proceedings of **IROS 2026**; responsible for experimental data processing, statistical analysis and visualization.
 
 ## Selected Projects & Competitions
 

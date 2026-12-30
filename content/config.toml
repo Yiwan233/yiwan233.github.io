@@ -1,12 +1,12 @@
 [site]
 title = "Yi Fan"
-description = "Undergraduate in Mathematics and Applied Mathematics at Xiamen University Malaysia."
+description = "Mathematics undergraduate at Xiamen University Malaysia and research assistant at HKUST(GZ)."
 favicon = "/favicon.png"
-last_updated = "December 14, 2026"
+last_updated = "December 30, 2026"
 
 [author]
 name = "Yi Fan"
-title = "Undergraduate Student"
+title = "Research Assistant · HKUST(GZ)"
 institution = "Xiamen University Malaysia"
 avatar = "/avatar.jpg"
 

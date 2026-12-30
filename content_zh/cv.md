@@ -16,6 +16,10 @@
 
 ## 研究经历
 
+**香港科技大学（广州）**，研究助理 | *2026年12月 - 至今*
+*指导教师：[庞笔照老师](https://bizhao001.github.io/)*
+- 研究学习型系统的高效风险估计，关注随机仿真与自适应采样。
+
 **论文：*Deep Hedging under Rough Volatility: A Fractional Kernel Embedding Approach***
 *AIMS Mathematics，已接收（2026年5月）* | *共同第一作者兼通讯作者，合作者：Xujiang Tang、Runsen Guan*
 - 在下方毕业设计的基础上，延展为粗糙波动率下深度对冲的分数核嵌入方法。
@@ -34,7 +38,7 @@
 - 引入速度伴随变换和硬件时间戳同步，对齐异构传感器数据流（500Hz/60Hz），实现力、运动学和图像特征的跨模态物理对齐。
 - 基于连续介质力学假设构建一阶仿射模型，提取四维核心物理特征。通过 Savitzky-Golay 滤波和置信掩码抑制散斑噪声，实现在线统计假设检验的交互式风险量化。
 - 探索性工作（未收入论文）："控制-评估"双轨雅可比解耦设计与 Lyapunov 稳定性分析；用改进型 Smith 预测器补偿 33ms 系统延迟。
-- 论文 *Force Safety by Geometry: Equivalent Displacement Manifolds for Autonomous Ultrasound Scanning* 第三作者，已被 **IROS 2026** 接收；负责实验数据处理、统计分析与可视化。
+- 论文 *Force Safety by Geometry: Equivalent Displacement Manifolds for Autonomous Ultrasound Scanning* 第三作者，已发表于 **IROS 2026** 会议论文集；负责实验数据处理、统计分析与可视化。
 
 ## 项目与竞赛
 

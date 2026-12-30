@@ -3,9 +3,9 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Trustworthy AI",
-  "Machine Learning Theory",
-  "Reliability and Risk Assessment of Black-Box Models"
+  "Applied Probability & Stochastic Simulation",
+  "Statistical Learning & Uncertainty Quantification",
+  "Trustworthy AI & Risk Assessment"
 ]
 
 [[sections]]
