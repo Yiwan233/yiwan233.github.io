@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './noto-sans-sc.css';
 import './globals.css';
+import './folio.css';
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
 import GoatCounterTracker from '@/components/analytics/GoatCounterTracker';
@@ -182,6 +183,7 @@ export default function RootLayout({
             __html: buildLocaleBootstrapScript(runtimeI18n),
           }}
         />
+        <script defer type="module" src="/folio/init.js" />
         {/* GoatCounter visit analytics: dashboard at https://yiwan233.goatcounter.com */}
         <script
           data-goatcounter="https://yiwan233.goatcounter.com/count"
